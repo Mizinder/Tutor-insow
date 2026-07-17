@@ -17,13 +17,17 @@ import {
   Bookmark, 
   Languages
 } from 'lucide-react';
-import { UserProgress, DifficultyLevel, Achievement } from '../types';
+import { UserProgress, DifficultyLevel, Achievement, SavedWord } from '../types';
+import QuickFlashcards from './QuickFlashcards';
 
 interface DashboardProps {
   progress: UserProgress;
+  savedWords: SavedWord[];
+  voiceGender: 'male' | 'female';
   onStartSession: (theme: string, level: DifficultyLevel) => void;
   onNavigate: (tab: 'dashboard' | 'dictionary' | 'chat') => void;
   onResetProgress?: () => void;
+  onAwardXp: (xp: number) => void;
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -104,8 +108,17 @@ const THEMES = [
   }
 ];
 
-export default function Dashboard({ progress, onStartSession, onNavigate, onResetProgress }: DashboardProps) {
+export default function Dashboard({ 
+  progress, 
+  savedWords = [], 
+  voiceGender = 'female', 
+  onStartSession, 
+  onNavigate, 
+  onResetProgress,
+  onAwardXp 
+}: DashboardProps) {
   const [selectedLevel, setSelectedLevel] = React.useState<DifficultyLevel>('Basic');
+  const [isFlashcardActive, setIsFlashcardActive] = React.useState(false);
 
   // Calculate student title and next level percentage
   const getLevelInfo = (xp: number) => {
@@ -126,6 +139,17 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
   const xpInCurrentLevel = progress.xp - levelInfo.currentBase;
   const xpNeededForNext = levelInfo.nextXp - levelInfo.currentBase;
   const progressPercent = Math.min(Math.round((xpInCurrentLevel / xpNeededForNext) * 100), 100);
+
+  if (isFlashcardActive) {
+    return (
+      <QuickFlashcards
+        savedWords={savedWords}
+        voiceGender={voiceGender}
+        onClose={() => setIsFlashcardActive(false)}
+        onAwardXp={onAwardXp}
+      />
+    );
+  }
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -181,20 +205,20 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
         
         {/* Left column: Study level configuration & custom widgets */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-sans text-lg font-bold text-slate-800 flex items-center gap-2">
-                <Languages className="h-5 w-5 text-indigo-600" /> 1. Escolha a Dificuldade
+              <h2 className="font-sans text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <Languages className="h-5 w-5 text-indigo-600 dark:text-indigo-400" /> 1. Escolha a Dificuldade
               </h2>
-              <span className="text-xs text-slate-500">Ajuste seu foco</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">Ajuste seu foco</span>
             </div>
             
             <div className="grid grid-cols-3 gap-3">
               {(['Basic', 'Intermediate', 'Advanced'] as DifficultyLevel[]).map((lvl) => {
                 const colors = {
-                  Basic: 'border-emerald-200 bg-emerald-50/50 text-emerald-800 hover:bg-emerald-50',
-                  Intermediate: 'border-indigo-200 bg-indigo-50/50 text-indigo-800 hover:bg-indigo-50',
-                  Advanced: 'border-rose-200 bg-rose-50/50 text-rose-800 hover:bg-rose-50'
+                  Basic: 'border-emerald-200 dark:border-emerald-800/40 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30',
+                  Intermediate: 'border-indigo-200 dark:border-indigo-800/40 bg-indigo-50/50 dark:bg-indigo-950/20 text-indigo-800 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30',
+                  Advanced: 'border-rose-200 dark:border-rose-800/40 bg-rose-50/50 dark:bg-rose-950/20 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30'
                 };
                 const labels = {
                   Basic: 'Básico (A1-A2)',
@@ -221,10 +245,47 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
             </div>
           </div>
 
+          {/* Flashcards Rápidos Section */}
+          <div className="bg-linear-to-br from-indigo-500 to-indigo-700 dark:from-indigo-950 dark:to-indigo-900 text-white rounded-2xl p-6 shadow-md relative overflow-hidden group border border-transparent dark:border-indigo-800/40">
+            <div className="absolute top-0 right-0 h-28 w-28 rounded-full bg-white/10 blur-2xl transform translate-x-4 -translate-y-4"></div>
+            <div className="relative space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">⚡</span>
+                <h3 className="font-sans font-extrabold text-base md:text-lg">Modo Flashcards Rápidos</h3>
+                <span className="ml-auto rounded-full bg-white/20 dark:bg-white/10 px-2.5 py-0.5 text-[10px] font-bold">Vocabulário Pessoal</span>
+              </div>
+              <p className="text-indigo-100 dark:text-indigo-300 text-xs leading-relaxed">
+                Utilize as palavras salvas no seu dicionário inteligente para gerar um deck de memorização rápido. Ótimo para fixar o vocabulário de longo prazo!
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <div className="text-xs text-indigo-200 dark:text-indigo-400">
+                  Palavras disponíveis no dicionário: <strong className="text-white text-sm bg-indigo-600/50 dark:bg-indigo-500/30 px-2 py-0.5 rounded-md ml-1">{savedWords.length}</strong>
+                </div>
+                {savedWords.length > 0 ? (
+                  <button
+                    onClick={() => setIsFlashcardActive(true)}
+                    className="px-4 py-2.5 bg-white hover:bg-indigo-50 dark:bg-slate-100 dark:hover:bg-white text-indigo-700 font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+                  >
+                    <span>Começar Fixação</span>
+                    <Play className="h-3 w-3 fill-current" />
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => onNavigate('dictionary')}
+                    className="px-4 py-2.5 bg-indigo-600/50 hover:bg-indigo-600 text-white border border-indigo-400/30 font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+                  >
+                    <span>Salvar Palavras</span>
+                    <Plus className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           {/* Theme selections */}
           <div className="space-y-4">
-            <h2 className="font-sans text-lg font-bold text-slate-800 flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-indigo-600" /> 2. Escolha o Tema para Estudar
+            <h2 className="font-sans text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <BookOpen className="h-5 w-5 text-indigo-600 dark:text-indigo-400" /> 2. Escolha o Tema para Estudar
             </h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -234,7 +295,7 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
                   <div 
                     key={theme.id}
                     id={`theme-card-${theme.id}`}
-                    className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-indigo-100 flex flex-col justify-between"
+                    className="group relative overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-indigo-100 dark:hover:border-indigo-900 flex flex-col justify-between"
                   >
                     <div className="flex gap-4">
                       <div className={`rounded-xl bg-linear-to-br ${theme.color} p-3 text-white shadow-xs`}>
@@ -242,14 +303,14 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
                       </div>
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="font-sans font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
+                          <h3 className="font-sans font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                             {theme.title}
                           </h3>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                          <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
                             {theme.tag}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 leading-relaxed">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                           {theme.desc}
                         </p>
                       </div>
@@ -258,7 +319,7 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
                     <button
                       id={`btn-start-${theme.id}`}
                       onClick={() => onStartSession(theme.title, selectedLevel)}
-                      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-50 py-2.5 text-xs font-semibold text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all cursor-pointer"
+                      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-50 dark:bg-slate-850 py-2.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all cursor-pointer"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" /> Iniciar Exercícios
                     </button>
@@ -272,42 +333,42 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
         {/* Right column: Incentives, Stats and Saved Words */}
         <div className="space-y-6">
           {/* Quick Shortcuts */}
-          <div className="bg-linear-to-br from-indigo-50 to-slate-50 rounded-2xl border border-indigo-100/50 p-5 space-y-3">
-            <h3 className="font-sans font-bold text-slate-800 text-sm">Acesso Rápido</h3>
+          <div className="bg-linear-to-br from-indigo-50 to-slate-50 dark:from-indigo-950/20 dark:to-slate-900/30 rounded-2xl border border-indigo-100/50 dark:border-indigo-900/30 p-5 space-y-3">
+            <h3 className="font-sans font-bold text-slate-800 dark:text-slate-100 text-sm">Acesso Rápido</h3>
             <div className="grid grid-cols-2 gap-2">
               <button
                 id="shortcut-dictionary"
                 onClick={() => onNavigate('dictionary')}
-                className="p-3 bg-white hover:bg-indigo-50 border border-slate-100 rounded-xl text-left transition-all cursor-pointer"
+                className="p-3 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 border border-slate-100 dark:border-slate-800 rounded-xl text-left transition-all cursor-pointer"
               >
-                <Bookmark className="h-4 w-4 text-indigo-600 mb-1" />
-                <div className="text-xs font-bold text-slate-800">Dicionário</div>
-                <div className="text-[10px] text-slate-500">{progress.savedWordsCount} salvas</div>
+                <Bookmark className="h-4 w-4 text-indigo-600 dark:text-indigo-400 mb-1" />
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Dicionário</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400">{progress.savedWordsCount} salvas</div>
               </button>
               <button
                 id="shortcut-chat"
                 onClick={() => onNavigate('chat')}
-                className="p-3 bg-white hover:bg-indigo-50 border border-slate-100 rounded-xl text-left transition-all cursor-pointer"
+                className="p-3 bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 border border-slate-100 dark:border-slate-800 rounded-xl text-left transition-all cursor-pointer"
               >
-                <MessageSquare className="h-4 w-4 text-emerald-600 mb-1" />
-                <div className="text-xs font-bold text-slate-800">Tutor Buddy</div>
-                <div className="text-[10px] text-slate-500">Conversação</div>
+                <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400 mb-1" />
+                <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Tutor Buddy</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400">Conversação</div>
               </button>
             </div>
           </div>
 
           {/* Conquistas e Incentivos (Gamification!) */}
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-sans text-base font-bold text-slate-800 flex items-center gap-2">
+              <h2 className="font-sans text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                 <Award className="h-5 w-5 text-amber-500" /> Conquistas e Prêmios
               </h2>
-              <span className="text-[10px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-full">
                 {progress.unlockedAchievements.length} / {ACHIEVEMENTS.length}
               </span>
             </div>
             
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Complete metas de estudo para desbloquear medalhas e bônus de experiência!
             </p>
 
@@ -320,32 +381,32 @@ export default function Dashboard({ progress, onStartSession, onNavigate, onRese
                     key={ach.id}
                     className={`p-3 rounded-xl border flex gap-3 transition-all ${
                       isUnlocked 
-                        ? 'bg-amber-50/40 border-amber-200/60 shadow-xs' 
-                        : 'bg-slate-50/50 border-slate-100 opacity-70'
+                        ? 'bg-amber-50/40 dark:bg-amber-950/20 border-amber-200/60 dark:border-amber-900/30 shadow-xs' 
+                        : 'bg-slate-50/50 dark:bg-slate-850/30 border-slate-100 dark:border-slate-800 opacity-70'
                     }`}
                   >
-                    <div className="text-2xl self-center bg-white rounded-lg p-1.5 shadow-xs flex items-center justify-center min-w-[40px] h-[40px]">
+                    <div className="text-2xl self-center bg-white dark:bg-slate-800 rounded-lg p-1.5 shadow-xs flex items-center justify-center min-w-[40px] h-[40px]">
                       {ach.badgeIcon}
                     </div>
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center justify-between">
-                        <h4 className={`text-xs font-bold ${isUnlocked ? 'text-amber-900' : 'text-slate-700'}`}>
+                        <h4 className={`text-xs font-bold ${isUnlocked ? 'text-amber-900 dark:text-amber-300' : 'text-slate-700 dark:text-slate-300'}`}>
                           {ach.title}
                         </h4>
                         {isUnlocked ? (
-                          <span className="text-[10px] font-semibold text-emerald-600 flex items-center gap-0.5">
-                            <CheckCircle2 className="h-3 w-3 fill-emerald-100" /> +{ach.xpBonus} XP
+                          <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
+                            <CheckCircle2 className="h-3 w-3 fill-emerald-100 dark:fill-emerald-950" /> +{ach.xpBonus} XP
                           </span>
                         ) : (
-                          <span className="text-[10px] font-medium text-slate-400">
+                          <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
                             +{ach.xpBonus} XP
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-snug">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                         {ach.description}
                       </p>
-                      <div className="text-[10px] font-medium text-slate-400">
+                      <div className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
                         Meta: {ach.requirement}
                       </div>
                     </div>

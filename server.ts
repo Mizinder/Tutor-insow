@@ -97,6 +97,64 @@ function getFallbackExercises(level: string, theme: string) {
         audioTarget: 'Are you ready to order?',
         translationTarget: 'Vocês estão prontos para fazer o pedido?',
         points: 10
+      },
+      {
+        id: 'r_i_2',
+        type: 'translation',
+        question: 'Traduza para o inglês: "Gostaria de fazer uma reserva para duas pessoas."',
+        correctAnswer: 'I would like to make a reservation for two people',
+        explanation: '"I would like to..." é a forma polida de "Eu gostaria de...". "Reservation" significa reserva.',
+        audioTarget: 'I would like to make a reservation for two people',
+        translationTarget: 'Eu gostaria de fazer uma reserva para duas pessoas',
+        points: 15
+      },
+      {
+        id: 'r_i_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a palavra correspondente a "Cardápio":',
+        correctAnswer: 'menu',
+        explanation: '"Menu" é a palavra em inglês para cardápio.',
+        audioTarget: 'menu',
+        translationTarget: 'Cardápio / Menu',
+        points: 10
+      }
+    ],
+    restaurant_advanced: [
+      {
+        id: 'r_a_1',
+        type: 'multiple-choice',
+        question: 'Como solicitar educadamente que o molho de uma salada venha separado?',
+        options: [
+          'Bring the dressing away.',
+          'Could we get the dressing on the side?',
+          'Put the sauce outside.',
+          'I don’t want wet salad.'
+        ],
+        correctAnswer: 'Could we get the dressing on the side?',
+        explanation: '"On the side" é a expressão culinária ideal para pedir molhos ou acompanhamentos servidos à parte.',
+        audioTarget: 'Could we get the dressing on the side?',
+        translationTarget: 'Poderíamos receber o molho à parte?',
+        points: 15
+      },
+      {
+        id: 'r_a_2',
+        type: 'translation',
+        question: 'Traduza para o inglês: "Eu gostaria do meu bife ao ponto."',
+        correctAnswer: 'I would like my steak medium',
+        explanation: 'O ponto da carne é classificado como: "rare" (malpassado), "medium" (ao ponto) e "well-done" (bem passado).',
+        audioTarget: 'I would like my steak medium',
+        translationTarget: 'Eu gostaria do meu bife ao ponto.',
+        points: 15
+      },
+      {
+        id: 'r_a_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a palavra que significa "cortesia da casa" / "grátis":',
+        correctAnswer: 'complimentary',
+        explanation: '"Complimentary" refere-se a algo oferecido gratuitamente por cortesia do estabelecimento.',
+        audioTarget: 'complimentary',
+        translationTarget: 'Cortesia / Gratuito',
+        points: 20
       }
     ],
     travel_basic: [
@@ -125,6 +183,434 @@ function getFallbackExercises(level: string, theme: string) {
         audioTarget: 'Where is the hotel?',
         translationTarget: 'Onde fica o hotel?',
         points: 10
+      },
+      {
+        id: 't_b_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a palavra correspondente a "Passaporte":',
+        correctAnswer: 'passport',
+        explanation: 'A grafia de passaporte em inglês é "passport" com dois "s" e apenas um "o".',
+        audioTarget: 'passport',
+        translationTarget: 'Passaporte',
+        points: 10
+      }
+    ],
+    travel_intermediate: [
+      {
+        id: 't_i_1',
+        type: 'multiple-choice',
+        question: 'Você ouve no aeroporto: "What time does the flight board?" O que estão perguntando?',
+        options: [
+          'A que horas o voo decola?',
+          'A que horas o avião pousa?',
+          'A que horas começa o embarque do voo?',
+          'Qual é o preço do bilhete?'
+        ],
+        correctAnswer: 'A que horas começa o embarque do voo?',
+        explanation: 'O verbo "to board" significa embarcar.',
+        audioTarget: 'What time does the flight board?',
+        translationTarget: 'A que horas o voo embarca?',
+        points: 10
+      },
+      {
+        id: 't_i_2',
+        type: 'translation',
+        question: 'Traduza para o inglês: "Eu gostaria de despachar duas malas."',
+        correctAnswer: 'I would like to check in two bags',
+        explanation: 'Despachar bagagem no aeroporto utiliza-se a expressão "check in" ou "check" bags/luggage.',
+        audioTarget: 'I would like to check in two bags',
+        translationTarget: 'Eu gostaria de despachar duas malas.',
+        points: 15
+      },
+      {
+        id: 't_i_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a expressão para "Cartão de embarque":',
+        correctAnswer: 'boarding pass',
+        explanation: 'O cartão que concede permissão para entrar na aeronave chama-se "boarding pass".',
+        audioTarget: 'boarding pass',
+        translationTarget: 'Cartão de embarque',
+        points: 15
+      }
+    ],
+    travel_advanced: [
+      {
+        id: 't_a_1',
+        type: 'multiple-choice',
+        question: 'Se seu voo é cancelado, qual frase expressa melhor o pedido de reacomodação?',
+        options: [
+          'Give me another flight right now.',
+          'My flight was cancelled, can you put me on the next available flight?',
+          'I want a new seat in the sky.',
+          'Where is my airplane?'
+        ],
+        correctAnswer: 'My flight was cancelled, can you put me on the next available flight?',
+        explanation: 'Frase formal, assertiva e extremamente educada para pedir reacomodação em aeroportos.',
+        audioTarget: 'My flight was cancelled, can you put me on the next available flight?',
+        translationTarget: 'Meu voo foi cancelado, você pode me colocar no próximo voo disponível?',
+        points: 20
+      },
+      {
+        id: 't_a_2',
+        type: 'translation',
+        question: 'Traduza para o inglês: "Eu preciso declarar alguma coisa na alfândega?"',
+        correctAnswer: 'Do I need to declare anything at customs?',
+        explanation: 'Alfândega em inglês diz-se "customs" e "declarar algo" diz-se "declare anything".',
+        audioTarget: 'Do I need to declare anything at customs?',
+        translationTarget: 'Eu preciso declarar alguma coisa na alfândega?',
+        points: 20
+      },
+      {
+        id: 't_a_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite o termo para "Conexão/Escala de viagem":',
+        correctAnswer: 'layover',
+        explanation: 'Uma parada intermediária entre voos em um aeroporto é chamada de "layover" ou "stopover".',
+        audioTarget: 'layover',
+        translationTarget: 'Escala / Conexão',
+        points: 20
+      }
+    ],
+    cotidiano_basic: [
+      {
+        id: 'c_b_1',
+        type: 'multiple-choice',
+        question: 'Qual é o cumprimento matinal mais comum e amigável em inglês?',
+        options: [
+          'Good night',
+          'Good afternoon',
+          'Good morning',
+          'Goodbye'
+        ],
+        correctAnswer: 'Good morning',
+        explanation: 'Dizemos "Good morning" para desejar bom dia até o meio-dia.',
+        audioTarget: 'Good morning',
+        translationTarget: 'Bom dia',
+        points: 10
+      },
+      {
+        id: 'c_b_2',
+        type: 'translation',
+        question: 'Traduza para o inglês: "Eu tomo café da manhã às sete horas."',
+        correctAnswer: 'I eat breakfast at seven o\'clock',
+        explanation: 'Tomar café da manhã expressa-se como "eat breakfast" ou "have breakfast". Horas exatas usam "o\'clock".',
+        audioTarget: 'I eat breakfast at seven o\'clock',
+        translationTarget: 'Eu tomo café da manhã às sete horas.',
+        points: 15
+      },
+      {
+        id: 'c_b_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a palavra correspondente a "Banho" (chuveiro):',
+        correctAnswer: 'shower',
+        explanation: '"Shower" é o termo usado para o banho de chuveiro ou a própria ducha.',
+        audioTarget: 'shower',
+        translationTarget: 'Chuveiro / Banho',
+        points: 10
+      }
+    ],
+    cotidiano_intermediate: [
+      {
+        id: 'c_i_1',
+        type: 'multiple-choice',
+        question: 'O que significa a frase: "I usually run errands on Saturdays"?',
+        options: [
+          'Eu costumo correr maratonas aos sábados.',
+          'Eu costumo resolver pendências e tarefas cotidianas aos sábados.',
+          'Eu costumo receber visitas aos sábados.',
+          'Eu costumo dormir até tarde aos sábados.'
+        ],
+        correctAnswer: 'Eu costumo resolver pendências e tarefas cotidianas aos sábados.',
+        explanation: 'A expressão "to run errands" significa fazer pequenas tarefas diárias fora de casa (ir ao banco, supermercado, etc).',
+        audioTarget: 'I usually run errands on Saturdays',
+        translationTarget: 'Eu costumo resolver pendências aos sábados.',
+        points: 15
+      },
+      {
+        id: 'c_i_2',
+        type: 'translation',
+        question: 'Traduza para o inglês: "Estou acostumado a acordar cedo."',
+        correctAnswer: 'I am used to waking up early',
+        explanation: 'A estrutura "to be used to + verbo com ING" indica estar habituado ou acostumado a fazer algo.',
+        audioTarget: 'I am used to waking up early',
+        translationTarget: 'Estou acostumado a acordar cedo.',
+        points: 15
+      },
+      {
+        id: 'c_i_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite o termo para o trajeto diário de ida e volta ao trabalho:',
+        correctAnswer: 'commute',
+        explanation: '"Commute" é o termo que define o trajeto de deslocamento diário que uma pessoa faz de casa para o trabalho/escola e vice-versa.',
+        audioTarget: 'commute',
+        translationTarget: 'Deslocamento diário / Trajeto',
+        points: 15
+      }
+    ],
+    cotidiano_advanced: [
+      {
+        id: 'c_a_1',
+        type: 'multiple-choice',
+        question: 'Qual é a melhor interpretação para: "We need to tidy up before guests arrive"?',
+        options: [
+          'Precisamos comprar comida antes dos convidados chegarem.',
+          'Precisamos arrumar/organizar o ambiente antes dos convidados chegarem.',
+          'Precisamos nos vestir elegantemente para os convidados.',
+          'Precisamos lavar a louça depois de comer.'
+        ],
+        correctAnswer: 'Precisamos arrumar/organizar o ambiente antes dos convidados chegarem.',
+        explanation: '"Tidy up" é o phrasal verb comum para dar uma geral, organizar ou arrumar um cômodo.',
+        audioTarget: 'We need to tidy up before guests arrive',
+        translationTarget: 'Precisamos arrumar antes que os convidados cheguem',
+        points: 15
+      },
+      {
+        id: 'c_a_2',
+        type: 'translation',
+        question: 'Traduza: "Eu costumo procrastinar em tarefas difíceis, mas estou tentando mudar."',
+        correctAnswer: 'I tend to procrastinate on difficult tasks but I am trying to change',
+        explanation: '"Procrastinate on" é adiar obrigações, e "tend to" expressa uma tendência comum.',
+        audioTarget: 'I tend to procrastinate on difficult tasks but I am trying to change',
+        translationTarget: 'Eu costumo procrastinar em tarefas difíceis, mas estou tentando mudar.',
+        points: 20
+      },
+      {
+        id: 'c_a_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite o adjetivo para "sobrecarregado" / "exausto emocionalmente":',
+        correctAnswer: 'overwhelmed',
+        explanation: '"Overwhelmed" significa sentir-se extremamente sobrecarregado por sentimentos, tarefas ou pressão.',
+        audioTarget: 'overwhelmed',
+        translationTarget: 'Sobrecarregado / Oprimido',
+        points: 20
+      }
+    ],
+    trabalho_basic: [
+      {
+        id: 'w_b_1',
+        type: 'multiple-choice',
+        question: 'Como iniciar formalmente uma conversa por e-mail profissional com o Sr. Smith?',
+        options: [
+          'Hey Smith!',
+          'Dear Mr. Smith,',
+          'What\'s up Smithy?',
+          'Yo Mr. Smith'
+        ],
+        correctAnswer: 'Dear Mr. Smith,',
+        explanation: '"Dear Mr. Surname" é o padrão clássico e seguro de saudação formal e respeitosa em e-mails profissionais.',
+        audioTarget: 'Dear Mr. Smith',
+        translationTarget: 'Prezado Sr. Smith,',
+        points: 10
+      },
+      {
+        id: 'w_b_2',
+        type: 'translation',
+        question: 'Traduza para o inglês comercial: "Prazer em conhecer você."',
+        correctAnswer: 'Nice to meet you',
+        explanation: '"Nice to meet you" ou "Pleasure to meet you" são as saudações padrão ao conhecer contatos profissionais pela primeira vez.',
+        audioTarget: 'Nice to meet you',
+        translationTarget: 'Prazer em conhecer você.',
+        points: 10
+      },
+      {
+        id: 'w_b_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a palavra correspondente ao "Escritório":',
+        correctAnswer: 'office',
+        explanation: 'Local onde se realizam atividades profissionais administrativas é o "office".',
+        audioTarget: 'office',
+        translationTarget: 'Escritório',
+        points: 10
+      }
+    ],
+    trabalho_intermediate: [
+      {
+        id: 'w_i_1',
+        type: 'multiple-choice',
+        question: 'O que significa a expressão "Let\'s touch base next week"?',
+        options: [
+          'Vamos jogar beisebol na próxima semana.',
+          'Vamos viajar para nossa base na próxima semana.',
+          'Vamos conversar/entrar em contato brevemente para atualizar o status na próxima semana.',
+          'Vamos assinar o contrato final na semana que vem.'
+        ],
+        correctAnswer: 'Vamos conversar/entrar em contato brevemente para atualizar o status na próxima semana.',
+        explanation: '"To touch base" é uma expressão corporativa comum para entrar em contato rápido com alguém para trocar informações.',
+        audioTarget: 'Let\'s touch base next week',
+        translationTarget: 'Vamos alinhar as coisas na semana que vem.',
+        points: 15
+      },
+      {
+        id: 'w_i_2',
+        type: 'translation',
+        question: 'Traduza: "Eu preciso enviar o relatório até o fim do dia."',
+        correctAnswer: 'I need to send the report by the end of the day',
+        explanation: 'Utiliza-se "by the end of the day" para expressar o limite de tempo do expediente corporativo.',
+        audioTarget: 'I need to send the report by the end of the day',
+        translationTarget: 'Eu preciso enviar o relatório até o final do dia.',
+        points: 15
+      },
+      {
+        id: 'w_i_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a palavra corporativa para "Prazo final" / "Data limite":',
+        correctAnswer: 'deadline',
+        explanation: '"Deadline" é o termo universal para data ou hora limite para a conclusão de uma tarefa.',
+        audioTarget: 'deadline',
+        translationTarget: 'Prazo limite',
+        points: 15
+      }
+    ],
+    trabalho_advanced: [
+      {
+        id: 'w_a_1',
+        type: 'multiple-choice',
+        question: 'Qual é o significado de "streamline" em contextos corporativos como: "We need to streamline the process"?',
+        options: [
+          'Transmitir o processo ao vivo pela internet.',
+          'Simplificar e otimizar o processo eliminando excessos e burocracia.',
+          'Desenhar linhas coloridas nos gráficos do processo.',
+          'Ignorar o processo inteiramente para poupar tempo.'
+        ],
+        correctAnswer: 'Simplificar e otimizar o processo eliminando excessos e burocracia.',
+        explanation: '"Streamline" significa tornar um processo, fluxo ou sistema mais eficiente, limpo e rápido.',
+        audioTarget: 'We need to streamline the process',
+        translationTarget: 'Nós precisamos otimizar o processo.',
+        points: 15
+      },
+      {
+        id: 'w_a_2',
+        type: 'translation',
+        question: 'Traduza: "Infelizmente teremos que adiar a apresentação devido a imprevistos."',
+        correctAnswer: 'Unfortunately we will have to postpone the presentation due to unforeseen circumstances',
+        explanation: '"Postpone" é adiar, e "unforeseen circumstances" é o jargão ideal para imprevistos.',
+        audioTarget: 'Unfortunately we will have to postpone the presentation due to unforeseen circumstances',
+        translationTarget: 'Infelizmente teremos que adiar a apresentação devido a imprevistos.',
+        points: 20
+      },
+      {
+        id: 'w_a_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite o jargão que significa "colaboração/trabalho em conjunto eficiente":',
+        correctAnswer: 'synergy',
+        explanation: '"Synergy" é o termo empresarial para a união de forças que resulta em um efeito superior à soma dos esforços individuais.',
+        audioTarget: 'synergy',
+        translationTarget: 'Sinergia',
+        points: 20
+      }
+    ],
+    girias_basic: [
+      {
+        id: 's_b_1',
+        type: 'multiple-choice',
+        question: 'O que a gíria super popular "cool" costuma expressar?',
+        options: [
+          'Que algo está extremamente congelado.',
+          'Que algo é legal, interessante ou bacana.',
+          'Que alguém está zangado.',
+          'Que o dia está chuvoso.'
+        ],
+        correctAnswer: 'Que algo é legal, interessante ou bacana.',
+        explanation: '"Cool" é a gíria mais clássica do inglês para algo excelente, calmo ou maneiro.',
+        audioTarget: 'That is really cool',
+        translationTarget: 'Isso é muito legal.',
+        points: 10
+      },
+      {
+        id: 's_b_2',
+        type: 'translation',
+        question: 'Traduza a gíria de negação enfática: "De jeito nenhum!"',
+        correctAnswer: 'No way',
+        explanation: '"No way!" é uma gíria comum de surpresa ou negação extrema, equivalente a "de jeito nenhum".',
+        audioTarget: 'No way',
+        translationTarget: 'De jeito nenhum!',
+        points: 10
+      },
+      {
+        id: 's_b_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite a gíria coloquial para "Amigo" ou "Parceiro":',
+        correctAnswer: 'buddy',
+        explanation: '"Buddy" é um jeito informal e carinhoso de chamar um amigo (pense no mascote Buddy!).',
+        audioTarget: 'buddy',
+        translationTarget: 'Amigo / Companheiro',
+        points: 10
+      }
+    ],
+    girias_intermediate: [
+      {
+        id: 's_i_1',
+        type: 'multiple-choice',
+        question: 'Se um amigo diz: "I\'m feeling under the weather today", o que ele quer dizer?',
+        options: [
+          'Ele está monitorando o clima de hoje.',
+          'Ele está se sentindo um pouco indisposto ou doentio.',
+          'Ele quer caminhar na chuva.',
+          'Ele está muito feliz e ensolarado.'
+        ],
+        correctAnswer: 'Ele está se sentindo um pouco indisposto ou doentio.',
+        explanation: '"Under the weather" é uma expressão idiomática clássica para descrever indisposição de saúde leve.',
+        audioTarget: 'I am feeling under the weather today',
+        translationTarget: 'Estou me sentindo meio indisposto hoje.',
+        points: 15
+      },
+      {
+        id: 's_i_2',
+        type: 'translation',
+        question: 'Traduza usando a gíria para: "Isso é moleza!" (referindo-se a algo fácil)',
+        correctAnswer: 'It is a piece of cake',
+        explanation: '"A piece of cake" é a expressão idiomática equivalente à nossa "moleza" ou "mamão com açúcar".',
+        audioTarget: 'It is a piece of cake',
+        translationTarget: 'É um pedaço de bolo (É moleza!).',
+        points: 15
+      },
+      {
+        id: 's_i_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite o termo informal para "intuição" / "sentimento visceral":',
+        correctAnswer: 'gut feeling',
+        explanation: '"Gut feeling" descreve aquele sentimento interno ou intuição forte sobre algo antes de pensar logicamente.',
+        audioTarget: 'gut feeling',
+        translationTarget: 'Intuição / Pressentimento',
+        points: 15
+      }
+    ],
+    girias_advanced: [
+      {
+        id: 's_a_1',
+        type: 'multiple-choice',
+        question: 'O que significa a expressão idiomática: "Don\'t beat around the bush"?',
+        options: [
+          'Não bata nas plantas do jardim.',
+          'Não fique enrolando, vá direto ao assunto principal.',
+          'Não corra perto da floresta à noite.',
+          'Não fale alto com outras pessoas.'
+        ],
+        correctAnswer: 'Não fique enrolando, vá direto ao assunto principal.',
+        explanation: '"To beat around the bush" é o equivalente perfeito a "ficar rodeando o assunto" ou "enrolar".',
+        audioTarget: 'Don\'t beat around the bush',
+        translationTarget: 'Não fique rodeando o assunto.',
+        points: 15
+      },
+      {
+        id: 's_a_2',
+        type: 'translation',
+        question: 'Traduza usando a gíria idiomática de aceitar uma situação dolorosa: "encarar a realidade / engolir o sapo":',
+        correctAnswer: 'bite the bullet',
+        explanation: '"To bite the bullet" significa tomar coragem e fazer algo difícil ou doloroso que é inevitável.',
+        audioTarget: 'bite the bullet',
+        translationTarget: 'Engolir o sapo / Encarar a realidade',
+        points: 20
+      },
+      {
+        id: 's_a_3',
+        type: 'listening-visual',
+        question: 'Ouça e digite o phrasal verb para "desistir de um plano" ou "dar para trás":',
+        correctAnswer: 'chicken out',
+        explanation: '"Chicken out" é a gíria para se acovardar ou desistir de fazer algo de última hora devido ao medo.',
+        audioTarget: 'chicken out',
+        translationTarget: 'Acovardar-se / Amarelar',
+        points: 20
       }
     ],
     default: [
@@ -157,14 +643,28 @@ function getFallbackExercises(level: string, theme: string) {
     ]
   };
 
-  // Select key
-  let key = 'default';
+  // Select key dynamically based on input parameters
+  let themeKey = 'default';
   if (lowerTheme.includes('restauran') || lowerTheme.includes('comida')) {
-    key = lowerLevel.includes('basic') ? 'restaurant_basic' : 'restaurant_intermediate';
-  } else if (lowerTheme.includes('viagem') || lowerTheme.includes('travel')) {
-    key = 'travel_basic';
+    themeKey = 'restaurant';
+  } else if (lowerTheme.includes('viagem') || lowerTheme.includes('travel') || lowerTheme.includes('aeroport')) {
+    themeKey = 'travel';
+  } else if (lowerTheme.includes('cotidiano') || lowerTheme.includes('rotina') || lowerTheme.includes('dia a dia') || lowerTheme.includes('routine')) {
+    themeKey = 'cotidiano';
+  } else if (lowerTheme.includes('trabalho') || lowerTheme.includes('negocio') || lowerTheme.includes('business') || lowerTheme.includes('work')) {
+    themeKey = 'trabalho';
+  } else if (lowerTheme.includes('gira') || lowerTheme.includes('slang') || lowerTheme.includes('express')) {
+    themeKey = 'girias';
   }
 
+  let levelKey = 'basic';
+  if (lowerLevel.includes('intermediate') || lowerLevel.includes('intermedi')) {
+    levelKey = 'intermediate';
+  } else if (lowerLevel.includes('advanced') || lowerLevel.includes('avanc')) {
+    levelKey = 'advanced';
+  }
+
+  const key = `${themeKey}_${levelKey}`;
   return library[key] || library['default'];
 }
 

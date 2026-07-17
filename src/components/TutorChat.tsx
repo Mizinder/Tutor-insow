@@ -118,10 +118,10 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
       {/* Chat header info */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 flex items-center gap-2">
-            <MessageSquare className="h-7 w-7 text-emerald-600" /> Converse com Buddy, seu Tutor IA
+          <h1 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <MessageSquare className="h-7 w-7 text-emerald-600 dark:text-emerald-400" /> Converse com Buddy, seu Tutor IA
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Pratique inglês de forma livre por chat. O Buddy corrigirá gentilmente seus erros gramaticais em português se você se equivocar!
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
         <div className="flex gap-2 self-start md:self-center">
           <button
             onClick={handleReset}
-            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition cursor-pointer flex items-center gap-1"
+            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl transition cursor-pointer flex items-center gap-1"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Reiniciar Chat
           </button>
@@ -140,37 +140,37 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
         
         {/* Left column: AI character card */}
-        <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-xs space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs space-y-4">
           <div className="text-center space-y-3">
             <div className="h-20 w-20 rounded-full bg-linear-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-3xl mx-auto shadow-md">
               🐶
             </div>
             <div>
-              <h2 className="font-sans font-bold text-slate-800 text-base">Buddy</h2>
-              <p className="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full inline-block">
+              <h2 className="font-sans font-bold text-slate-800 dark:text-slate-100 text-base">Buddy</h2>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full inline-block">
                 Online • Seu Tutor Particular
               </p>
             </div>
           </div>
 
-          <div className="border-t border-slate-50 pt-4 space-y-3 text-xs">
+          <div className="border-t border-slate-50 dark:border-slate-800 pt-4 space-y-3 text-xs">
             <div className="flex items-start gap-2">
-              <Bot className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-              <p className="text-slate-600">
+              <Bot className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+              <p className="text-slate-600 dark:text-slate-300">
                 <strong>Adaptável:</strong> O Buddy ajusta a complexidade do vocabulário automaticamente ao nível selecionado por você (atualmente: <strong>{userLevel === 'Basic' ? 'Básico' : userLevel === 'Intermediate' ? 'Intermediário' : 'Avançado'}</strong>).
               </p>
             </div>
             
             <div className="flex items-start gap-2">
               <Sparkles className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-              <p className="text-slate-600">
+              <p className="text-slate-600 dark:text-slate-300">
                 <strong>Dica de Correção:</strong> Se você errar alguma palavra, fique de olho no topo da mensagem dele para aprender o termo correto de imediato!
               </p>
             </div>
 
             <div className="flex items-start gap-2">
               <Volume2 className="h-4 w-4 text-indigo-500 shrink-0 mt-0.5" />
-              <p className="text-slate-600">
+              <p className="text-slate-600 dark:text-slate-300">
                 <strong>Pronúncia de Conversa:</strong> Use o botão de som ao lado de cada resposta para treinar sua escuta nativa.
               </p>
             </div>
@@ -178,7 +178,7 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
         </div>
 
         {/* Middle/Right Column: Chat Window */}
-        <div className="lg:col-span-3 bg-white rounded-3xl border border-slate-100 p-4 md:p-6 shadow-md flex flex-col h-[520px]">
+        <div className="lg:col-span-3 bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-4 md:p-6 shadow-md flex flex-col h-[520px]">
           
           {/* Messages list container */}
           <div className="flex-1 overflow-y-auto space-y-4 pr-1 mb-4 scroll-smooth">
@@ -206,18 +206,18 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
 
                   <div className="space-y-1.5">
                     {/* Timestamp & User label */}
-                    <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-semibold justify-end">
+                    <div className="flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500 font-semibold justify-end">
                       <span>{isBuddy ? 'Buddy' : 'Você'}</span>
                       <span>•</span>
                       <span>{msg.timestamp}</span>
                     </div>
 
                     {/* Chat Bubble Container */}
-                    <div className={`p-4 rounded-2xl space-y-2 border text-sm leading-relaxed ${isBuddy ? 'bg-slate-50 border-slate-100 text-slate-800 rounded-tl-none' : 'bg-indigo-600 border-indigo-600 text-white rounded-tr-none'}`}>
+                    <div className={`p-4 rounded-2xl space-y-2 border text-sm leading-relaxed ${isBuddy ? 'bg-slate-50 dark:bg-slate-800 border-slate-100 dark:border-slate-750 text-slate-800 dark:text-slate-100 rounded-tl-none' : 'bg-indigo-600 border-indigo-600 text-white rounded-tr-none'}`}>
                       
                       {/* Buddy's custom grammatical correction box */}
                       {isBuddy && feedback && (
-                        <div className="mb-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200/60 text-amber-900 text-xs font-medium text-left flex items-start gap-1.5">
+                        <div className="mb-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/30 text-amber-900 dark:text-amber-300 text-xs font-medium text-left flex items-start gap-1.5">
                           <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                           <span>⭐ {feedback}</span>
                         </div>
@@ -229,10 +229,10 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
 
                       {/* Speaking TTS triggers on bot replies */}
                       {isBuddy && (
-                        <div className="pt-2 border-t border-slate-100 mt-2 flex flex-wrap gap-2 justify-start">
+                        <div className="pt-2 border-t border-slate-100 dark:border-slate-700 mt-2 flex flex-wrap gap-2 justify-start">
                           <button
                             onClick={() => handlePlayAudio(msg.content, 'en-US')}
-                            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-indigo-600 bg-white hover:bg-indigo-50 border border-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-850 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-lg transition cursor-pointer"
                           >
                             <Volume2 className="h-3.5 w-3.5" /> Ouvir em Inglês 🇺🇸
                           </button>
@@ -245,7 +245,7 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
                                 : `Mensagem do Buddy em português: ${mainText}`;
                               handlePlayAudio(ptTextToSpeak, 'pt-BR');
                             }}
-                            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 bg-white hover:bg-emerald-50 border border-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-white dark:bg-slate-850 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-lg transition cursor-pointer"
                             title="Ouvir as correções ou a tradução em português do Brasil"
                           >
                             <Volume2 className="h-3.5 w-3.5" /> Ouvir em Português 🇧🇷
@@ -262,14 +262,14 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
             {/* AI Loading bubble */}
             {loading && (
               <div className="flex gap-3 max-w-[80%] mr-auto">
-                <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm shadow-xs animate-bounce">
+                <div className="h-8 w-8 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 flex items-center justify-center text-sm shadow-xs animate-bounce">
                   🐶
                 </div>
-                <div className="p-4 bg-slate-50 rounded-2xl rounded-tl-none border border-slate-100 text-xs text-slate-500 font-medium flex items-center gap-1.5">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl rounded-tl-none border border-slate-100 dark:border-slate-750 text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
                   <div className="flex gap-1">
-                    <span className="h-2 w-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                    <span className="h-2 w-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                    <span className="h-2 w-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                    <span className="h-2 w-2 bg-slate-400 dark:bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                    <span className="h-2 w-2 bg-slate-400 dark:bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                    <span className="h-2 w-2 bg-slate-400 dark:bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
                   </div>
                   <span>Buddy está escrevendo e analisando seu inglês...</span>
                 </div>
@@ -280,7 +280,7 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
           {/* Form input field container */}
           <form 
             onSubmit={handleSend}
-            className="flex gap-2 bg-slate-50 border border-slate-100 p-2 rounded-2xl"
+            className="flex gap-2 bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-750 p-2 rounded-2xl"
           >
             <input
               type="text"
@@ -288,13 +288,13 @@ export default function TutorChat({ userLevel, voiceGender, onNavigate }: TutorC
               onChange={(e) => setInput(e.target.value)}
               disabled={loading}
               placeholder="Escreva sua resposta ao Buddy em inglês..."
-              className="flex-1 bg-transparent px-3 py-2 text-sm focus:outline-hidden text-slate-800 font-medium disabled:text-slate-400"
+              className="flex-1 bg-transparent px-3 py-2 text-sm focus:outline-hidden text-slate-800 dark:text-slate-100 font-medium disabled:text-slate-400"
             />
             
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="h-10 w-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-xl flex items-center justify-center shadow-md transition cursor-pointer shrink-0"
+              className="h-10 w-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 text-white rounded-xl flex items-center justify-center shadow-md transition cursor-pointer shrink-0"
             >
               <Send className="h-4 w-4" />
             </button>

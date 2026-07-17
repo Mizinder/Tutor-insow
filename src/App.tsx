@@ -12,7 +12,9 @@ import {
   Languages, 
   ChevronRight,
   RefreshCw,
-  Home
+  Home,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { DifficultyLevel, SavedWord, UserProgress } from './types';
 import Dashboard, { ACHIEVEMENTS } from './components/Dashboard';
@@ -34,6 +36,27 @@ export default function App() {
   const [activeTab, setActiveTab] = React.useState<'dashboard' | 'dictionary' | 'chat' | 'exercise_session'>('dashboard');
   const [sessionConfig, setSessionConfig] = React.useState<{ theme: string; level: DifficultyLevel } | null>(null);
   
+  // Dark Mode state
+  const [darkMode, setDarkMode] = React.useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('english_learner_dark_mode');
+      if (saved) return saved === 'true';
+    } catch (e) {
+      console.error('Error loading dark mode:', e);
+    }
+    return false;
+  });
+
+  // Sync dark mode state to HTML/body tag
+  React.useEffect(() => {
+    localStorage.setItem('english_learner_dark_mode', String(darkMode));
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
+
   // Voice selection state (male or female)
   const [voiceGender, setVoiceGender] = React.useState<'female' | 'male'>(() => {
     try {
@@ -237,6 +260,27 @@ export default function App() {
     }));
   };
 
+  const handleAwardXp = (xpEarned: number) => {
+    const oldLevelNum = getLevelNumber(progress.xp);
+    const updatedXp = progress.xp + xpEarned;
+    const newLevelNum = getLevelNumber(updatedXp);
+
+    if (newLevelNum > oldLevelNum) {
+      setShowLevelUpScreen({ oldLevel: oldLevelNum, newLevel: newLevelNum });
+    }
+
+    const updatedProgress: UserProgress = {
+      ...progress,
+      xp: updatedXp,
+      lastStudyDate: new Date().toLocaleDateString('en-US')
+    };
+
+    setProgress(updatedProgress);
+
+    // Run gamification audit
+    checkAchievementsAndLevels(updatedProgress, savedWords);
+  };
+
   const handleResetProgress = () => {
     setProgress(DEFAULT_PROGRESS);
     setSavedWords([]);
@@ -251,10 +295,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-200">
       
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 shadow-xs transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           
           <div className="flex items-center gap-2">
@@ -262,35 +306,35 @@ export default function App() {
               🇬🇧
             </div>
             <div>
-              <span className="font-sans text-sm font-extrabold tracking-tight bg-clip-text text-linear-to-r from-indigo-900 to-slate-900">
+              <span className="font-sans text-sm font-extrabold tracking-tight bg-clip-text text-linear-to-r from-indigo-900 to-slate-900 dark:from-indigo-300 dark:to-slate-100">
                 Aprenda Inglês IA
               </span>
-              <div className="text-[10px] text-indigo-600 font-bold -mt-1 flex items-center gap-0.5">
+              <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold -mt-1 flex items-center gap-0.5">
                 <Sparkles className="h-2.5 w-2.5 animate-pulse" /> Tutor Inteligente
               </div>
             </div>
           </div>
 
           {/* Desktop Tab Selector */}
-          <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl">
+          <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl transition-colors duration-200">
             <button
               id="tab-btn-dashboard"
               onClick={() => { setActiveTab('dashboard'); setSessionConfig(null); }}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === 'dashboard' || activeTab === 'exercise_session' ? 'bg-white shadow-xs text-indigo-600' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === 'dashboard' || activeTab === 'exercise_session' ? 'bg-white dark:bg-slate-700 shadow-xs text-indigo-600 dark:text-indigo-400' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}
             >
               <Home className="h-3.5 w-3.5" /> Praticar
             </button>
             <button
               id="tab-btn-dictionary"
               onClick={() => { setActiveTab('dictionary'); setSessionConfig(null); }}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === 'dictionary' ? 'bg-white shadow-xs text-indigo-600' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === 'dictionary' ? 'bg-white dark:bg-slate-700 shadow-xs text-indigo-600 dark:text-indigo-400' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}
             >
               <Bookmark className="h-3.5 w-3.5" /> Dicionário IA
             </button>
             <button
               id="tab-btn-chat"
               onClick={() => { setActiveTab('chat'); setSessionConfig(null); }}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === 'chat' ? 'bg-white shadow-xs text-indigo-600' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === 'chat' ? 'bg-white dark:bg-slate-700 shadow-xs text-indigo-600 dark:text-indigo-400' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`}
             >
               <MessageSquare className="h-3.5 w-3.5" /> Conversar com Buddy
             </button>
@@ -298,18 +342,27 @@ export default function App() {
 
           {/* Quick Level Tracker (Header representation) */}
           <div className="flex items-center gap-3">
+            {/* Theme Toggle Button */}
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer border border-transparent dark:border-slate-700/50"
+              title={darkMode ? "Ativar Modo Claro" : "Ativar Modo Escuro"}
+            >
+              {darkMode ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />}
+            </button>
+
             {/* Voice Selection Widget */}
-            <div className="flex items-center bg-slate-100/90 border border-slate-200/50 p-1 rounded-xl text-xs font-semibold gap-1 shrink-0">
+            <div className="flex items-center bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/50 dark:border-slate-700/50 p-1 rounded-xl text-xs font-semibold gap-1 shrink-0 transition-colors duration-200">
               <button
                 onClick={() => setVoiceGender('female')}
-                className={`px-2 py-1 rounded-lg cursor-pointer transition-all flex items-center gap-1 text-[11px] font-bold ${voiceGender === 'female' ? 'bg-white shadow-xs text-indigo-600' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-2 py-1 rounded-lg cursor-pointer transition-all flex items-center gap-1 text-[11px] font-bold ${voiceGender === 'female' ? 'bg-white dark:bg-slate-700 shadow-xs text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`}
                 title="Usar Voz Feminina"
               >
                 👩 <span className="hidden sm:inline">Voz Feminina</span>
               </button>
               <button
                 onClick={() => setVoiceGender('male')}
-                className={`px-2 py-1 rounded-lg cursor-pointer transition-all flex items-center gap-1 text-[11px] font-bold ${voiceGender === 'male' ? 'bg-white shadow-xs text-indigo-600' : 'text-slate-500 hover:text-slate-800'}`}
+                className={`px-2 py-1 rounded-lg cursor-pointer transition-all flex items-center gap-1 text-[11px] font-bold ${voiceGender === 'male' ? 'bg-white dark:bg-slate-700 shadow-xs text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`}
                 title="Usar Voz Masculina"
               >
                 🧑 <span className="hidden sm:inline">Voz Masculina</span>
@@ -317,11 +370,11 @@ export default function App() {
             </div>
 
             <div className="hidden sm:flex flex-col text-right">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Seu Score</span>
-              <span className="text-xs font-bold text-indigo-600">{progress.xp} XP acumulado</span>
+              <span className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Seu Score</span>
+              <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{progress.xp} XP acumulado</span>
             </div>
             
-            <div className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/20 rounded-xl px-2.5 py-1 text-xs font-bold text-amber-700">
+            <div className="flex items-center gap-1 bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/20 dark:border-amber-500/30 rounded-xl px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-400 transition-colors duration-200">
               <Flame className="h-4 w-4 fill-amber-500 text-amber-500" />
               <span>{progress.streak}</span>
             </div>
@@ -336,9 +389,12 @@ export default function App() {
         {activeTab === 'dashboard' && (
           <Dashboard
             progress={progress}
+            savedWords={savedWords}
+            voiceGender={voiceGender}
             onStartSession={handleStartSession}
             onNavigate={(tab) => { setActiveTab(tab); setSessionConfig(null); }}
             onResetProgress={handleResetProgress}
+            onAwardXp={handleAwardXp}
           />
         )}
 
@@ -377,24 +433,24 @@ export default function App() {
       </main>
 
       {/* Bottom responsive mobile bar */}
-      <div className="md:hidden sticky bottom-0 z-40 bg-white border-t border-slate-100 p-2 grid grid-cols-3 gap-1 shadow-lg">
+      <div className="md:hidden sticky bottom-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 p-2 grid grid-cols-3 gap-1 shadow-lg transition-colors duration-200">
         <button
           onClick={() => { setActiveTab('dashboard'); setSessionConfig(null); }}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition ${activeTab === 'dashboard' || activeTab === 'exercise_session' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500'}`}
+          className={`flex flex-col items-center justify-center p-2 rounded-xl transition ${activeTab === 'dashboard' || activeTab === 'exercise_session' ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}`}
         >
           <Home className="h-5 w-5" />
           <span className="text-[10px] font-bold mt-1">Praticar</span>
         </button>
         <button
           onClick={() => { setActiveTab('dictionary'); setSessionConfig(null); }}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition ${activeTab === 'dictionary' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500'}`}
+          className={`flex flex-col items-center justify-center p-2 rounded-xl transition ${activeTab === 'dictionary' ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}`}
         >
           <Bookmark className="h-5 w-5" />
           <span className="text-[10px] font-bold mt-1">Dicionário</span>
         </button>
         <button
           onClick={() => { setActiveTab('chat'); setSessionConfig(null); }}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition ${activeTab === 'chat' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-500'}`}
+          className={`flex flex-col items-center justify-center p-2 rounded-xl transition ${activeTab === 'chat' ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}`}
         >
           <MessageSquare className="h-5 w-5" />
           <span className="text-[10px] font-bold mt-1">Buddy AI</span>
@@ -435,27 +491,27 @@ export default function App() {
       {/* Celebration Level-Up Overlay Panel */}
       {showLevelUpScreen && (
         <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 text-center space-y-5 shadow-2xl border border-slate-100 animate-scale-up">
+          <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-3xl max-w-md w-full p-6 md:p-8 text-center space-y-5 shadow-2xl border border-slate-100 dark:border-slate-800 animate-scale-up">
             <div className="text-5xl animate-bounce">
               🎉🏆⚡
             </div>
             <div className="space-y-2">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Subiu de Nível!</span>
-              <h2 className="font-sans text-2xl font-extrabold text-slate-900 tracking-tight">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Subiu de Nível!</span>
+              <h2 className="font-sans text-2xl font-extrabold tracking-tight">
                 Parabéns! Sua Fluência Evoluiu!
               </h2>
-              <p className="text-sm text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                 Você provou dedicação exemplar nos exercícios de audição e escrita. Seu nível de fluência no idioma passou de:
               </p>
             </div>
 
-            <div className="flex items-center justify-center gap-4 bg-slate-50 border border-slate-100 p-4 rounded-2xl font-bold">
-              <span className="text-slate-400 text-sm">Nível {showLevelUpScreen.oldLevel}</span>
+            <div className="flex items-center justify-center gap-4 bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800 p-4 rounded-2xl font-bold">
+              <span className="text-slate-400 dark:text-slate-500 text-sm">Nível {showLevelUpScreen.oldLevel}</span>
               <ChevronRight className="h-5 w-5 text-indigo-500 animate-pulse" />
-              <span className="text-indigo-600 text-lg">Nível {showLevelUpScreen.newLevel}</span>
+              <span className="text-indigo-600 dark:text-indigo-400 text-lg">Nível {showLevelUpScreen.newLevel}</span>
             </div>
 
-            <p className="text-xs text-slate-400 italic">
+            <p className="text-xs text-slate-400 dark:text-slate-500 italic">
               "Every day is a step closer to fluency. Keep speaking, keep practicing!"
             </p>
 
@@ -470,15 +526,15 @@ export default function App() {
       )}
 
       {/* Footer credits & security seal */}
-      <footer className="bg-white border-t border-slate-100 py-6 text-center text-xs text-slate-400 space-y-2">
+      <footer className="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 py-6 text-center text-xs text-slate-400 dark:text-slate-500 space-y-2 transition-colors duration-200">
         <div className="flex items-center justify-center gap-1">
           <span>Aprenda Inglês com IA</span>
           <span>•</span>
-          <span className="text-emerald-600 font-semibold flex items-center gap-0.5">
+          <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
             🔒 Ambiente Seguro Local (Sem vazamento de dados)
           </span>
         </div>
-        <p className="max-w-md mx-auto text-[10px] text-slate-400">
+        <p className="max-w-md mx-auto text-[10px] text-slate-400 dark:text-slate-500">
           Toda a sua evolução e caderno de vocabulário permanecem salvos localmente de forma privada no seu próprio navegador de internet.
         </p>
       </footer>
