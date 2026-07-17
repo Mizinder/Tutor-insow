@@ -1,0 +1,6 @@
+{
+  "name": "Aprenda Inglês com IA",
+  "description": "Plataforma interativa para aprender inglês com IA, com exercícios de conversação e vocabulário, áudio ajuda e acompanhamento de progresso personalizado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
